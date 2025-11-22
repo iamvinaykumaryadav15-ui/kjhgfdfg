@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RO Expert - Water Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    
+    <script>
+        // Custom Tailwind configuration to add the red theme
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-red': '#e53935', // A strong, modern red
+                        'brand-dark': '#1a1a1a',
+                        'brand-gray': '#f4f4f4',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom styles for animations and theme */
+        .hero-bg-animated {
+            /* CHANGED: Set background to ro.png and added fallback color */
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('ro.png') no-repeat center center;
+            background-color: #1a1a1a; /* Fallback */
+            background-size: 100%;
+            animation: kenburns-zoom 40s infinite alternate;
+        }
+
+        @keyframes kenburns-zoom {
+            from {
+                background-size: 100%;
+            }
+            to {
+                background-size: 110%;
+            }
+        }
+
+        .service-card {
+            border: 1px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            border-color: #e53935;
+        }
+
+        .product-card-hover {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .group:hover .product-card-hover {
+            opacity: 1;
+        }
+        
+        .testimonial-card {
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .btn-red {
+            @apply bg-brand-red text-white px-8 py-3 rounded-md font-semibold text-lg hover:bg-red-700 transition duration-300 transform hover:scale-105 hover:-translate-y-0.5 hover:shadow-lg;
+        }
+        .btn-outline {
+            @apply bg-transparent border-2 border-white text-white px-8 py-3 rounded-md font-semibold text-lg hover:bg-white hover:text-brand-red transition duration-300 transform hover:scale-105 hover:-translate-y-0.5;
+        }
+
+        /* Fade-in-on-scroll animation */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-white text-brand-dark">
+
+    <header id="header" class="fixed top-0 left-0 w-full z-50 bg-white shadow-md transition-all duration-300">
+        <nav class="container mx-auto max-w-7xl px-4 py-4 flex justify-between items-center">
+            <a href="#home" class="text-3xl font-bold text-brand-red">
+                <img src="ChatGPT%20Image%20Nov%2011,%202025,%2003_14_08%20PM.png" alt="RO Expert Logo (ChatGPT Image Nov 11, 2025, 03_14_08 PM.png)" class="h-10 w-auto"
+                     onerror="this.src='https://placehold.co/180x50/ffffff/e53935?text=RO+Expert+Logo&font=roboto'; this.onerror=null;">
+            </a>
+            
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="text-gray-700 hover:text-brand-red font-medium transition">Home</a>
+                <a href="#about" class="text-gray-700 hover:text-brand-red font-medium transition">About Us</a>
+                <a href="#services" class="text-gray-700 hover:text-brand-red font-medium transition">Services</a>
+                <a href="#products" class="text-gray-700 hover:text-brand-red font-medium transition">Products</a>
+                <a href="#contact" class="text-gray-700 hover:text-brand-red font-medium transition">Contact</a>
+            </div>
+            
+            <a href="#contact" class="hidden md:block bg-brand-red text-white px-5 py-2 rounded-md font-semibold hover:bg-red-700 transition">
+                Book Service
+            </a>
+            
+            <button id="mobile-menu-btn" class="md:hidden text-brand-dark">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </nav>
+    </header>
+
+    <section id="home" class="relative pt-32 pb-20 md:pt-48 md:pb-32 w-full hero-bg-animated text-white">
+        <div class="container mx-auto max-w-7xl px-4 z-10 relative">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6">
+                    Your Trusted Partner for RO Service
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-200 font-light mb-10 max-w-3xl mx-auto">
+                    From RO service & repair to new water purifiers, we bring you pure, safe water at your convenience.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#contact" class="btn-red">
+                        Book RO Service
+                    </a>
+                    <a href="#products" class="btn-outline">
+                        Explore Products
+                    </a>
+                </div>
+            </div>
+
+            </div>
+    </section>
+
+    <section id="about" class="py-20 lg:py-24 bg-brand-gray fade-in-section">
+        <div class="container mx-auto max-w-7xl px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img src="https://webtk.sfastservices.com/blogimg/Sfastservices%20Ro%20Repair%20Service%20Near%20me.jpg" 
+                         alt="RO technician servicing a unit" 
+                         class="w-full h-auto md:h-[500px] object-cover rounded-lg shadow-xl"
+                         onerror="this.src='https://placehold.co/600x700/fbe9e7/e53935?text=About+Us+Image'">
+                </div>
+                
+                <div class="text-left">
+                    <h2 class="text-3xl lg:text-4xl font-bold text-brand-dark mb-6">About RO Expert</h2>
+                    <p class="text-lg text-gray-600 mb-6">
+                        We are India's leading water purification service provider, dedicated to ensuring every home has access to clean, safe, and healthy drinking water. With over 10 years of experience, our team of certified technicians provides reliable and efficient service for all brands.
+                    </p>
+                    
+                    <h3 class="text-2xl font-semibold text-brand-dark mb-4 mt-8">Why Choose Us?</h3>
+                    <ul class="space-y-4 text-gray-600">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-6 h-6 text-brand-red flex-shrink-0 mt-1"></i>
+                            <span>Certified & Experienced Technicians</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-6 h-6 text-brand-red flex-shrink-0 mt-1"></i>
+                            <span>Genuine Spare Parts Guarantee</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-6 h-6 text-brand-red flex-shrink-0 mt-1"></i>
+                            <span>Fast, On-Time Doorstep Service</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="w-6 h-6 text-brand-red flex-shrink-0 mt-1"></i>
+                            <span>Transparent & Affordable Pricing</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="services" class="py-20 lg:py-24 bg-white fade-in-section">
+        <div class="container mx-auto max-w-7xl px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-4xl font-bold text-brand-dark mb-4">Services That Care</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Trusted by millions. Get expert service at your doorstep.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="service-card bg-white p-8 rounded-lg text-center">
+                    <div class="bg-red-100 text-brand-red w-20 h-20 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i data-lucide="droplet" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-brand-dark mb-3">Water Purifier Service</h3>
+                    <p class="text-gray-600 mb-6">Professional maintenance and repair services for all water purifiers.</p>
+                    <a href="#contact" class="font-semibold text-brand-red hover:underline">Book Service &rarr;</a>
+                </div>
+                
+                <div class="service-card bg-white p-8 rounded-lg text-center">
+                    <div class="bg-red-100 text-brand-red w-20 h-20 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i data-lucide="factory" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-brand-dark mb-3">RO Plant Service</h3>
+                    <p class="text-gray-600 mb-6">Complete industrial RO plant maintenance, installation, and AMC services.</p>
+                    <a href="#contact" class="font-semibold text-brand-red hover:underline">Book Service &rarr;</a>
+                </div>
+
+                <div class="service-card bg-white p-8 rounded-lg text-center">
+                    <div class="bg-red-100 text-brand-red w-20 h-20 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i data-lucide="layers" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-brand-dark mb-3">Water Softener Service</h3>
+                    <p class="text-gray-600 mb-6">Expert installation, maintenance, and salt refilling services.</p>
+                    <a href="#contact" class="font-semibold text-brand-red hover:underline">Book Service &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="py-20 lg:py-24 bg-white fade-in-section">
+        <div class="container mx-auto max-w-7xl px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-4xl font-bold text-brand-dark mb-4">Featured Categories</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Explore our wide range of water and air purification products.</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="group relative bg-white rounded-lg shadow-md overflow-hidden transform transition duration-300 hover:shadow-xl">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfGKx15Th3f5Xbca4eq9_9i8ZUCZRTKzunMQ&s" alt="Water Purifier" class="w-full h-48 object-cover"
+                         onerror="this.src='https://placehold.co/300x300/fbe9e7/e53935?text=Image+Error'">
+                    <div class="p-4 text-center">
+                        <h3 class="text-lg font-semibold text-brand-dark">Water Purifiers</h3>
+                    </div>
+                    <div class="product-card-hover absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center">
+                        <span class="text-white font-semibold">View Details</span>
+                    </div>
+                </div>
+                <div class="group relative bg-white rounded-lg shadow-md overflow-hidden transform transition duration-300 hover:shadow-xl">
+                    <img src="https://onemg.gumlet.io/l_watermark_346,w_480,h_480/a_ignore,w_480,h_480,c_fit,q_auto,f_auto/60b16ecd43a642588c1837b351c4777e.jpg?dpr=3&format=auto" alt="Air Purifier" class="w-full h-48 object-cover"
+                         onerror="this.src='https://placehold.co/300x300/fbe9e7/e53935?text=Image+Error'">
+                    <div class="p-4 text-center">
+                        <h3 class="text-lg font-semibold text-brand-dark">Air Purifiers</h3>
+                    </div>
+                    <div class="product-card-hover absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center">
+                        <span class="text-white font-semibold">View Details</span>
+                    </div>
+                </div>
+                <div class="group relative bg-white rounded-lg shadow-md overflow-hidden transform transition duration-300 hover:shadow-xl">
+                    <img src="https://shapure.com/wp-content/uploads/2021/06/Properties-600x600.jpg" alt="RO Membranes" class="w-full h-48 object-cover"
+                         onerror="this.src='https://placehold.co/300x300/fbe9e7/e53935?text=Image+Error'">
+                    <div class="p-4 text-center">
+                        <h3 class="text-lg font-semibold text-brand-dark">RO Membranes</h3>
+                    </div>
+                    <div class="product-card-hover absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center">
+                        <span class="text-white font-semibold">View Details</span>
+                    </div>
+                </div>
+                <div class="group relative bg-white rounded-lg shadow-md overflow-hidden transform transition duration-300 hover:shadow-xl">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGyk6uaGBxokGE9pgAxPoaW--Io041mk094w&s" alt="UV Lamps" class="w-full h-48 object-cover"
+                         onerror="this.src='https://placehold.co/300x300/fbe9e7/e53935?text=Image+Error'">
+                    <div class="p-4 text-center">
+                        <h3 class="text-lg font-semibold text-brand-dark">UV Lamps</h3>
+                    </div>
+                    <div class="product-card-hover absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center">
+                        <span class="text-white font-semibold">View Details</span>
+                    </div>
+                </div>
+                </div>
+        </div>
+    </section>
+
+    <section id="cta-banner" class="py-20 lg:py-32 relative fade-in-section">
+        <div class="absolute inset-0">
+            <img src="https://www.homeappliancerepairgurgaon.com/wp-content/uploads/2024/02/RO-or-Water-Purifier-1.jpg" 
+                 alt="Modern kitchen with clean water" 
+                 class="w-full h-full object-cover"
+                 onerror="this.src='https://placehold.co/1920x400/1a1a1a/ffffff?text=Pure+Water+Banner'">
+            <div class="absolute inset-0 bg-brand-dark opacity-70"></div>
+        </div>
+        
+        <div class="container mx-auto max-w-7xl px-4 text-center relative z-10">
+            <h2 class="text-3xl lg:text-5xl font-extrabold text-white mb-6">
+                Get 100% Pure & Safe Water Today
+            </h2>
+            <p class="text-xl text-gray-200 mb-10 max-w-3xl mx-auto">
+                Don't compromise on your family's health. Schedule a service or buy a new RO from the experts.
+            </p>
+            <a href="#contact" class="btn-red">
+                Book a Service Now
+            </a>
+        </div>
+    </section>
+    <section id="reviews" class="py-20 lg:py-24 bg-brand-gray fade-in-section">
+        <div class="container mx-auto max-w-7xl px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-4xl font-bold text-brand-dark mb-4">What Our Customers Say</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="testimonial-card bg-white p-8 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <img src="https://placehold.co/50x50/e53935/white?text=RS&font=roboto" alt="Rahul Sharma" class="w-12 h-12 rounded-full mr-4 object-cover"
+                             onerror="this.src='httpsS://placehold.co/50x50/e53935/white?text=RS'">
+                        <div>
+                            <h4 class="font-semibold text-lg">Rahul Sharma</h4>
+                            <p class="text-sm text-gray-600">Delhi</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">"Amazing RO service experience! The technician arrived on time and fixed my water purifier within 30 minutes. Highly recommend."</p>
+                </div>
+                <div class="testimonial-card bg-white p-8 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <img src="httpsC://placehold.co/50x50/e53935/white?text=PG&font=roboto" alt="Priya Gupta" class="w-12 h-12 rounded-full mr-4 object-cover"
+                             onerror="this.src='httpsS://placehold.co/50x50/e53935/white?text=PG'">
+                        <div>
+                            <h4 class="font-semibold text-lg">Priya Gupta</h4>
+                            <p class="text-sm text-gray-600">Mumbai</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">"Best RO service in Mumbai! Quick response, skilled technician, and genuine spare parts used. Excellent customer service."</p>
+                </div>
+                <div class="testimonial-card bg-white p-8 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <img src="httpsC://placehold.co/50x50/e53935/white?text=AK&font=roboto" alt="Amit Kumar" class="w-12 h-12 rounded-full mr-4 object-cover"
+                             onerror="this.src='httpsS://placehold.co/50x50/e53935/white?text=AK'">
+                        <div>
+                            <h4 class="font-semibold text-lg">Amit Kumar</h4>
+                            <p class="text-sm text-gray-600">Bangalore</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">"Outstanding RO repair service! The service engineer was knowledgeable and efficient. Fair pricing and no hidden charges."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 lg:py-24 bg-white fade-in-section">
+        <div class="container mx-auto max-w-7xl px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-4xl font-bold text-brand-dark mb-4">Get In Touch</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Book your service or send us a message today.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+                <div class="bg-gray-50 p-8 rounded-lg shadow-inner">
+                    <h3 class="text-2xl font-semibold text-brand-dark mb-6">Book a Service</h3>
+                    <form action="#" method="POST">
+                        <div class="mb-4">
+                            <label for="name" class="block text-gray-700 font-medium mb-2">Name</label>
+                            <input type="text" id="name" name="name" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="phone" class="block text-gray-700 font-medium mb-2">Phone</label>
+                            <input type="tel" id="phone" name="phone" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red" required>
+                        </div>
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-700 font-medium mb-2">Message</label>
+                            <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red" placeholder="e.g., 'Need RO filter change'"></textarea>
+                        </div>
+                        <div>
+                            <button type="submit" class="w-full bg-brand-red text-white px-8 py-3 rounded-md font-bold text-lg hover:bg-red-700 transition duration-300">
+                                Submit Request
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="flex flex-col justify-center">
+                    <h3 class="text-2xl font-semibold text-brand-dark mb-6">Contact Details</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <i data-lucide="map-pin" class="w-6 h-6 text-brand-red flex-shrink-0 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-lg">Address</h4>
+                                <p class="text-gray-600">Unit No. 831 8th floor, JMD Megapolis, Gurgaon, Haryana 122018</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i data-lucide="phone" class="w-6 h-6 text-brand-red flex-shrink-0 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-lg">Phone</h4>
+                                <a href="tel:+919268887770" class="text-gray-600 hover:text-brand-red">+91-9268887770</a>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <i data-lucide="mail" class="w-6 h-6 text-brand-red flex-shrink-0 mt-1"></i>
+                            <div>
+                                <h4 class="font-semibold text-lg">Email</h4>
+                                <a href="mailto:info@roexpert.com" class="text-gray-600 hover:text-brand-red">info@roexpert.com</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brand-dark text-gray-300 pt-16 pb-8">
+        <div class="container mx-auto max-w-7xl px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <h3 class="text-3xl font-bold text-white mb-4">RO Expert</h3>
+                    <p class="text-gray-400">India's #1 Water Purification Experts.</p>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="bg-gray-700 p-2 rounded-full hover:bg-brand-red transition">
+                            <i data-lucide="facebook" class="w-5 h-5 text-white"></i>
+                        </a>
+                        <a href="#" class="bg-gray-700 p-2 rounded-full hover:bg-brand-red transition">
+                            <i data-lucide="instagram" class="w-5 h-5 text-white"></i>
+                        </a>
+                        <a href="#" class="bg-gray-700 p-2 rounded-full hover:bg-brand-red transition">
+                            <i data-lucide="twitter" class="w-5 h-5 text-white"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-semibold text-white mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="hover:text-white transition">Home</a></li>
+                        <li><a href="#about" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="#services" class="hover:text-white transition">Services</a></li>
+                        <li><a href="#products" class="hover:text-white transition">Products</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xl font-semibold text-white mb-4">Important Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-white transition">RO Service</a></li>
+                        <li><a href="#" class="hover:text-white transition">Buy Water Purifier</a></li>
+                        <li><a href="#" class="hover:text-white transition">AMC Plans</a></li>
+                        <li><a href="#" class="hover:text-white transition">Spare Parts</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-semibold text-white mb-4">Contact Us</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-brand-red"></i> +91-9268887770</li>
+                        <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-brand-red"></i> info@roexpert.com</li>
+                        <li class="flex items-start gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-brand-red mt-1"></i> JMD Megapolis, Gurgaon, Haryana</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 pt-8 text-center">
+                <p>&copy; 2025 RO Expert. All Rights Reserved. (This is a clone website for demonstration).</p>
+            </div>
+        </div>
+    </footer>
+    
+    <a href="#contact" class="fixed bottom-6 right-6 z-50 bg-brand-red text-white w-auto h-16 px-6 rounded-full flex items-center justify-center shadow-lg transform transition hover:scale-110 hover:-translate-y-1">
+        <i data-lucide="phone-call" class="w-6 h-6 mr-3"></i>
+        <span class="font-semibold">BOOK SERVICE</span>
+    </a>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Lucide Icons
+            lucide.createIcons();
+
+            // --- Header Scroll Effect ---
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('py-3');
+                    header.classList.remove('py-4');
+                } else {
+                    header.classList.add('py-4');
+                    header.classList.remove('py-3');
+                }
+            });
+
+            // --- Smooth Scrolling ---
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    if(this.hash !== "") {
+                        e.preventDefault();
+                        const hash = this.hash;
+                        const targetElement = document.querySelector(hash);
+                        if (targetElement) {
+                            const headerOffset = header.offsetHeight;
+                            const elementPosition = targetElement.getBoundingClientRect().top;
+                            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                            window.scrollTo({
+                                top: offsetPosition,
+                                behavior: "smooth"
+                            });
+                        }
+                    }
+                });
+            });
+            
+            // --- Mobile Menu Toggle (Basic Placeholder) ---
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            mobileMenuBtn.addEventListener('click', () => {
+                alert('Mobile menu navigation would appear here.');
+            });
+
+            // --- Fade-in on Scroll ---
+            const sections = document.querySelectorAll('.fade-in-section');
+            const options = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, options);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
